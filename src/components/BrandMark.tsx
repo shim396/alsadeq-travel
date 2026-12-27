@@ -20,7 +20,7 @@ export function BrandGlobeMark({
       aria-hidden="true"
     >
       <image
-        href="/brand/alsadeq-logo.jpg"
+        href={`${import.meta.env.BASE_URL}brand/alsadeq-logo.jpg`}
         x="0"
         y="0"
         width="1240"

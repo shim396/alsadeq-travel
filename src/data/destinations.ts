@@ -256,7 +256,7 @@ export const DESTINATIONS: Destination[] = [
       { ar: 'طيران وفنادق', en: 'Flights & Hotels' },
     ],
     flightHint: { ar: 'وجهة آسيا الوسطى الصاعدة', en: 'Rising Central Asia Gem' },
-    imageUrl: 'https://images.unsplash.com/photo-1596005554384-d293674c91d7?auto=format&fit=crop&w=900&q=85',
+    imageUrl: 'https://images.unsplash.com/photo-1572940734104-684309ed7ac9?auto=format&fit=crop&w=900&q=85',
     gradient: 'from-[#1D3557] via-[#457B9D] to-[#A8DADC]',
   },
   {
@@ -272,7 +272,7 @@ export const DESTINATIONS: Destination[] = [
       { ar: 'ترتيب برامج', en: 'Custom Plans' },
     ],
     flightHint: { ar: 'تنظيم خاص للرحلات البعيدة', en: 'Tailored Long-Haul Plans' },
-    imageUrl: 'https://images.unsplash.com/photo-1580060839134-75a5edca2e99?auto=format&fit=crop&w=900&q=85',
+    imageUrl: 'https://images.unsplash.com/photo-1570742544137-3a469196c32b?auto=format&fit=crop&w=900&q=85',
     gradient: 'from-[#3A2D28] via-[#7A5138] to-[#C88E5B]',
   },
 
@@ -306,7 +306,7 @@ export const DESTINATIONS: Destination[] = [
       { ar: 'فنادق', en: 'Hotels' },
     ],
     flightHint: { ar: 'متابعة ملفات متكاملة', en: 'Full File Handling' },
-    imageUrl: 'https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?auto=format&fit=crop&w=900&q=85',
+    imageUrl: 'https://images.unsplash.com/photo-1709659537459-c4e8ee1fe9c9?auto=format&fit=crop&w=900&h=640&crop=entropy&q=85',
     gradient: 'from-[#1F354D] via-[#3A6582] to-[#8FB2C9]',
   },
   {
@@ -338,7 +338,7 @@ export const DESTINATIONS: Destination[] = [
       { ar: 'حجز فنادق', en: 'Hotels' },
     ],
     flightHint: { ar: 'تنسيق كامل قبل المغادرة', en: 'Pre-Departure Coordination' },
-    imageUrl: 'https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=900&q=85',
+    imageUrl: 'https://images.unsplash.com/photo-1511860810434-a92f84c6f01e?auto=format&fit=crop&w=900&h=640&crop=center&q=85',
     gradient: 'from-[#45382A] via-[#8F704B] to-[#D4B07A]',
   },
   {
@@ -354,7 +354,7 @@ export const DESTINATIONS: Destination[] = [
       { ar: 'طيران وفنادق', en: 'Flights & Hotels' },
     ],
     flightHint: { ar: 'تنسيق تأشيرة وإقامة', en: 'Visa & Stay Coordination' },
-    imageUrl: 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=900&q=85',
+    imageUrl: 'https://images.unsplash.com/photo-1729786272103-2353fa179576?auto=format&fit=crop&w=900&h=680&crop=center&q=85',
     gradient: 'from-[#183B4A] via-[#2B6777] to-[#74A6B1]',
   },
   {
@@ -404,7 +404,7 @@ export const DESTINATIONS: Destination[] = [
       { ar: 'تنسيق الإقامة', en: 'Local Stays' },
     ],
     flightHint: { ar: 'أيقونة السياحة الطبيعية باليمن', en: 'Yemen’s Emerald Sanctuary' },
-    imageUrl: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=85',
+    imageUrl: 'https://images.unsplash.com/photo-1776064072279-25278776a38a?auto=format&fit=crop&w=900&q=85',
     gradient: 'from-[#0E2F26] via-[#23634B] to-[#6BB08C]',
     featured: true,
   },
@@ -421,7 +421,7 @@ export const DESTINATIONS: Destination[] = [
       { ar: 'نقل بري مريح', en: 'Comfort Coaches' },
     ],
     flightHint: { ar: 'من قلب حضرموت لكل اليمن', en: 'From Hadhramout Across Yemen' },
-    imageUrl: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=900&q=85',
+    imageUrl: 'https://images.unsplash.com/photo-1623680904963-5580d963e18e?auto=format&fit=crop&w=900&h=640&crop=center&q=85',
     gradient: 'from-[#1B3A4B] via-[#3A6B7E] to-[#C99B6D]',
   },
 ];

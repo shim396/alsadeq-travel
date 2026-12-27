@@ -70,11 +70,14 @@ function AnimatedRoutes() {
   );
 }
 
+const routerBasename =
+  import.meta.env.BASE_URL === '/' ? '/' : import.meta.env.BASE_URL.replace(/\/$/, '');
+
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <LanguageProvider>
-        <BrowserRouter>
+        <BrowserRouter basename={routerBasename}>
           <RouteScrollManager />
           <div className="min-h-screen bg-white text-ink pure-canvas">
             <SplashScreen />
