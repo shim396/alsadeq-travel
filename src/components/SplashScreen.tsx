@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { BrandGlobeMark, SadeqPlaneIcon } from './BrandMark';
 import { useLanguage } from '../context/LanguageContext';
@@ -15,10 +15,15 @@ export function SplashScreen({ onDone }: { onDone?: () => void }) {
   const { lang } = useLanguage();
   const prefersReducedMotion = useReducedMotion();
   const [visible, setVisible] = useState(!prefersReducedMotion);
+  const onDoneRef = useRef(onDone);
+
+  useEffect(() => {
+    onDoneRef.current = onDone;
+  }, [onDone]);
 
   useEffect(() => {
     if (prefersReducedMotion) {
-      onDone?.();
+      onDoneRef.current?.();
       return;
     }
     const prevOverflow = document.body.style.overflow;
