@@ -34,9 +34,14 @@ export function RouteSeo() {
 
   useEffect(() => {
     const normalizedPath = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
-    const meta = ROUTE_SEO[normalizedPath] ?? ROUTE_SEO['/'];
-    const title = meta.title[lang];
-    const description = meta.description[lang];
+    const matched = ROUTE_SEO[normalizedPath];
+    const isNotFound = !matched;
+    const title = isNotFound
+      ? lang === 'ar'
+        ? 'الصفحة غير موجودة | وكالة الصادق للسفريات والسياحة'
+        : 'Page Not Found | Al-Sadeq Travel & Tourism'
+      : matched.title[lang];
+    const description = isNotFound ? ROUTE_SEO['/'].description[lang] : matched.description[lang];
 
     const origin =
       typeof window !== 'undefined' &&
@@ -46,6 +51,10 @@ export function RouteSeo() {
     const canonicalUrl = `${origin}${normalizedPath}`;
 
     document.title = title;
+    upsertMeta('meta[name="robots"]', {
+      name: 'robots',
+      content: isNotFound ? 'noindex, follow' : 'index, follow',
+    });
     upsertMeta('meta[name="description"]', { name: 'description', content: description });
     upsertMeta('meta[property="og:title"]', { property: 'og:title', content: title });
     upsertMeta('meta[property="og:description"]', { property: 'og:description', content: description });

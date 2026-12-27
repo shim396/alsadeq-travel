@@ -1,7 +1,8 @@
 import { lazy, Suspense, useEffect } from 'react';
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
 import { LanguageProvider } from './context/LanguageContext';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { SplashScreen } from './components/SplashScreen';
 import { Header } from './components/Header';
 import { RouteSeo } from './components/RouteSeo';
@@ -19,6 +20,9 @@ const VisasPage = lazy(() =>
 );
 const ContactPage = lazy(() =>
   import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })),
+);
+const NotFoundPage = lazy(() =>
+  import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })),
 );
 const BoardingPassFooter = lazy(() =>
   import('./components/BoardingPassFooter').then((m) => ({ default: m.BoardingPassFooter })),
@@ -63,7 +67,7 @@ function AnimatedRoutes() {
             <Route path="/destinations" element={<DestinationsPage />} />
             <Route path="/visas" element={<VisasPage />} />
             <Route path="/contact" element={<ContactPage />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>
       </motion.div>
@@ -76,23 +80,25 @@ const routerBasename =
 
 export default function App() {
   return (
-    <MotionConfig reducedMotion="user">
-      <LanguageProvider>
-        <BrowserRouter basename={routerBasename}>
-          <RouteScrollManager />
-          <RouteSeo />
-          <div className="min-h-screen bg-white text-ink pure-canvas">
-            <SplashScreen />
-            <Header />
-            <main>
-              <AnimatedRoutes />
-            </main>
-            <Suspense fallback={<div className="h-24 bg-white" />}>
-              <BoardingPassFooter />
-            </Suspense>
-          </div>
-        </BrowserRouter>
-      </LanguageProvider>
-    </MotionConfig>
+    <ErrorBoundary>
+      <MotionConfig reducedMotion="user">
+        <LanguageProvider>
+          <BrowserRouter basename={routerBasename}>
+            <RouteScrollManager />
+            <RouteSeo />
+            <div className="min-h-screen bg-white text-ink pure-canvas">
+              <SplashScreen />
+              <Header />
+              <main>
+                <AnimatedRoutes />
+              </main>
+              <Suspense fallback={<div className="h-24 bg-white" />}>
+                <BoardingPassFooter />
+              </Suspense>
+            </div>
+          </BrowserRouter>
+        </LanguageProvider>
+      </MotionConfig>
+    </ErrorBoundary>
   );
 }
