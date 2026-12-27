@@ -1,0 +1,427 @@
+import type { LocalizedText } from './siteConfig';
+
+export type DestinationCategory = 'popular' | 'asia' | 'global' | 'yemen';
+
+export interface Destination {
+  id: string;
+  isoCode: string;
+  airportCode: string;
+  name: LocalizedText;
+  subtitle: LocalizedText;
+  category: DestinationCategory;
+  services: LocalizedText[];
+  flightHint: LocalizedText;
+  imageUrl: string;
+  gradient: string;
+  featured?: boolean;
+}
+
+export const DESTINATION_TABS: { id: DestinationCategory | 'all'; label: LocalizedText }[] = [
+  { id: 'popular', label: { ar: 'الأكثر طلباً', en: 'Most Popular' } },
+  { id: 'asia', label: { ar: 'آسيا والجزر', en: 'Asia & Islands' } },
+  { id: 'global', label: { ar: 'دولية وعربية', en: 'Arab & Global' } },
+  { id: 'yemen', label: { ar: 'جمال اليمن', en: 'Discover Yemen' } },
+];
+
+/**
+ * All 24 real destinations extracted from @alsadeq_travel Instagram highlights.
+ * Country ISO codes fixed cleanly (Malaysia = MY, Jordan = JO).
+ * Image paths point to curated local high-res photography or verified CDN imagery —
+ * every card also carries a serene color-matched gradient fallback.
+ */
+export const DESTINATIONS: Destination[] = [
+  // === MOST POPULAR (6) ===
+  {
+    id: 'saudi-arabia',
+    isoCode: 'SA',
+    airportCode: 'JED',
+    name: { ar: 'المملكة العربية السعودية', en: 'Saudi Arabia' },
+    subtitle: { ar: 'عمرة · زيارة · معاملات السفارة · طيران', en: 'Umrah · Visit · Embassy · Flights' },
+    category: 'popular',
+    services: [
+      { ar: 'تأشيرات ومعاملات السفارة', en: 'Embassy & Visa Services' },
+      { ar: 'برامج العمرة', en: 'Umrah Packages' },
+      { ar: 'نقل بري وطيران', en: 'Land & Flights' },
+    ],
+    flightHint: { ar: 'أولوية قصوى · إنجاز يومي', en: 'Daily Priority Processing' },
+    imageUrl: 'https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=900&q=85',
+    gradient: 'from-[#0C3B61] via-[#1B5C8A] to-[#3B8CC4]',
+    featured: true,
+  },
+  {
+    id: 'egypt',
+    isoCode: 'EG',
+    airportCode: 'CAI',
+    name: { ar: 'مصر', en: 'Egypt' },
+    subtitle: { ar: 'القاهرة · الإسكندرية · شرم الشيخ', en: 'Cairo · Alexandria · Sharm El-Sheikh' },
+    category: 'popular',
+    services: [
+      { ar: 'تأشيرات وموافقات', en: 'Visas & Approvals' },
+      { ar: 'حجوزات طيران', en: 'Flights' },
+      { ar: 'برامج علاجية وسياحية', en: 'Medical & Leisure' },
+    ],
+    flightHint: { ar: 'رحلات مستمرة أسبوعياً', en: 'Weekly Connections' },
+    imageUrl: 'https://images.unsplash.com/photo-1572252009286-268acec5ca0a?auto=format&fit=crop&w=900&q=85',
+    gradient: 'from-[#2A3B4C] via-[#7A6248] to-[#C8A473]',
+  },
+  {
+    id: 'uae',
+    isoCode: 'AE',
+    airportCode: 'DXB',
+    name: { ar: 'الإمارات العربية المتحدة', en: 'United Arab Emirates' },
+    subtitle: { ar: 'دبي · أبوظبي · الشارقة', en: 'Dubai · Abu Dhabi · Sharjah' },
+    category: 'popular',
+    services: [
+      { ar: 'تأشيرات سياحية', en: 'Tourist Visas' },
+      { ar: 'فنادق فاخرة', en: 'Luxury Hotels' },
+      { ar: 'طيران مباشر', en: 'Direct Flights' },
+    ],
+    flightHint: { ar: 'إصدار تأشيرة سريع', en: 'Express Visa Turnaround' },
+    imageUrl: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=85',
+    gradient: 'from-[#0C3B61] via-[#215B87] to-[#4AA5D8]',
+  },
+  {
+    id: 'qatar',
+    isoCode: 'QA',
+    airportCode: 'DOH',
+    name: { ar: 'دولة قطر', en: 'Qatar' },
+    subtitle: { ar: 'الدوحة · سوق واقف · اللؤلؤة', en: 'Doha · Souq Waqif · The Pearl' },
+    category: 'popular',
+    services: [
+      { ar: 'تأشيرات دخول', en: 'Entry Visas' },
+      { ar: 'طيران القطرية', en: 'Qatar Airways' },
+      { ar: 'فنادق وبرامج', en: 'Hotels & Tours' },
+    ],
+    flightHint: { ar: 'بوابة ترانزيت عالمية', en: 'Global Transit Hub' },
+    imageUrl: 'https://images.unsplash.com/photo-1646205028122-20f84a986a02?auto=format&fit=crop&w=900&q=85',
+    gradient: 'from-[#2C1B2E] via-[#5E3548] to-[#986B7D]',
+  },
+  {
+    id: 'oman',
+    isoCode: 'OM',
+    airportCode: 'MCT',
+    name: { ar: 'سلطنة عُمان', en: 'Oman' },
+    subtitle: { ar: 'مسقط · صلالة · رحلات خريف ظفار', en: 'Muscat · Salalah · Khareef Trips' },
+    category: 'popular',
+    services: [
+      { ar: 'نقل بري دولي', en: 'Land Transport' },
+      { ar: 'تأشيرات عُمان', en: 'Oman Visas' },
+      { ar: 'برامج صلالة', en: 'Salalah Packages' },
+    ],
+    flightHint: { ar: 'أقرب بوابة برية وجوية', en: 'Closest Land & Air Gateway' },
+    imageUrl: 'https://images.unsplash.com/photo-1578895101408-1a36b834405b?auto=format&fit=crop&w=900&q=85',
+    gradient: 'from-[#18384A] via-[#3B7178] to-[#74A99A]',
+  },
+  {
+    id: 'turkey',
+    isoCode: 'TR',
+    airportCode: 'IST',
+    name: { ar: 'تركيا', en: 'Turkey' },
+    subtitle: { ar: 'إسطنبول · طرابزون · كابادوكيا', en: 'Istanbul · Trabzon · Cappadocia' },
+    category: 'popular',
+    services: [
+      { ar: 'تأشيرات سياحية', en: 'Tourist Visas' },
+      { ar: 'برامج عائلية', en: 'Family Tours' },
+      { ar: 'فنادق وطيران', en: 'Hotels & Flights' },
+    ],
+    flightHint: { ar: 'موسم صيفي وشتوي متكامل', en: 'All-Season Packages' },
+    imageUrl: 'https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=900&q=85',
+    gradient: 'from-[#1D2D44] via-[#455F7D] to-[#E29A52]',
+  },
+
+  // === ASIA & ISLANDS (9) ===
+  {
+    id: 'singapore',
+    isoCode: 'SG',
+    airportCode: 'SIN',
+    name: { ar: 'سنغافورة', en: 'Singapore' },
+    subtitle: { ar: 'مارينا باي · سياحة · أعمال · دراسة', en: 'Marina Bay · Leisure · Study' },
+    category: 'asia',
+    services: [
+      { ar: 'تأشيرات سنغافورة', en: 'Singapore Visas' },
+      { ar: 'الدراسة بالخارج', en: 'Study Abroad' },
+      { ar: 'برامج سياحية', en: 'City & Leisure Tours' },
+    ],
+    flightHint: { ar: 'إنجاز ملفات بدقة عالية', en: 'Precision Visa Filing' },
+    imageUrl: 'https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=900&q=85',
+    gradient: 'from-[#0A2540] via-[#1C6E8C] to-[#45B0C5]',
+    featured: true,
+  },
+  {
+    id: 'malaysia',
+    isoCode: 'MY',
+    airportCode: 'KUL',
+    name: { ar: 'ماليزيا', en: 'Malaysia' },
+    subtitle: { ar: 'كوالالمبور · لنكاوي · بينانج', en: 'Kuala Lumpur · Langkawi · Penang' },
+    category: 'asia',
+    services: [
+      { ar: 'تأشيرات ودراسة', en: 'Visas & Study' },
+      { ar: 'شهر عسل وعائلات', en: 'Honeymoon & Family' },
+      { ar: 'فنادق وطيران', en: 'Hotels & Flights' },
+    ],
+    flightHint: { ar: 'وجهة الطلاب الأولى', en: 'Top Study Destination' },
+    imageUrl: 'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=900&q=85',
+    gradient: 'from-[#0F2C4C] via-[#276B8B] to-[#63A4C2]',
+  },
+  {
+    id: 'maldives',
+    isoCode: 'MV',
+    airportCode: 'MLE',
+    name: { ar: 'جزر المالديف', en: 'Maldives' },
+    subtitle: { ar: 'منتجعات فاخرة · مياه فيروزية · شهر عسل', en: 'Overwater Resorts · Honeymoon' },
+    category: 'asia',
+    services: [
+      { ar: 'حجز منتجعات', en: 'Resort Booking' },
+      { ar: 'باقات شهر العسل', en: 'Honeymoon Escapes' },
+      { ar: 'تذاكر طيران', en: 'Flights' },
+    ],
+    flightHint: { ar: 'باقات منتجعات شاملة', en: 'All-Inclusive Resort Stays' },
+    imageUrl: 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=900&q=85',
+    gradient: 'from-[#073B4C] via-[#118AB2] to-[#72C9D9]',
+  },
+  {
+    id: 'seychelles',
+    isoCode: 'SC',
+    airportCode: 'SEZ',
+    name: { ar: 'جزر سيشل', en: 'Seychelles' },
+    subtitle: { ar: 'طبيعة استوائية نادرة · شواطئ بكر', en: 'Pristine Islands · Nature Escape' },
+    category: 'asia',
+    services: [
+      { ar: 'تصاريح سفر', en: 'Travel Authorizations' },
+      { ar: 'فنادق ومنتجعات', en: 'Resorts' },
+      { ar: 'طيران دولي', en: 'Flights' },
+    ],
+    flightHint: { ar: 'مثالية للرحلات الخاصة', en: 'Private Island Escapes' },
+    imageUrl: 'https://images.unsplash.com/photo-1589979481223-deb893043163?auto=format&fit=crop&w=900&q=85',
+    gradient: 'from-[#0D3B46] via-[#21808D] to-[#72B6A8]',
+  },
+  {
+    id: 'vietnam',
+    isoCode: 'VN',
+    airportCode: 'SGN',
+    name: { ar: 'فيتنام', en: 'Vietnam' },
+    subtitle: { ar: 'هانوي · خليج هالونج · دا نانج', en: 'Hanoi · Ha Long Bay · Da Nang' },
+    category: 'asia',
+    services: [
+      { ar: 'تأشيرات فيتنام', en: 'Vietnam e-Visas' },
+      { ar: 'تذاكر طيران', en: 'Flights' },
+      { ar: 'برامج استكشاف', en: 'Discovery Tours' },
+    ],
+    flightHint: { ar: 'متابعة تأشيرة إلكترونية', en: 'e-Visa Concierge' },
+    imageUrl: 'https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=900&q=85',
+    gradient: 'from-[#1B3A3D] via-[#346C65] to-[#7CA998]',
+  },
+  {
+    id: 'taiwan',
+    isoCode: 'TW',
+    airportCode: 'TPE',
+    name: { ar: 'تايوان', en: 'Taiwan' },
+    subtitle: { ar: 'تايبيه · أعمال · دراسة · تقنية', en: 'Taipei · Business · Study · Tech' },
+    category: 'asia',
+    services: [
+      { ar: 'معاملات التأشيرة', en: 'Visa Assistance' },
+      { ar: 'رحلات أعمال', en: 'Business Travel' },
+      { ar: 'حجز فنادق', en: 'Hotels' },
+    ],
+    flightHint: { ar: 'إرشاد دقيق للمتطلبات', en: 'Guided Documentation' },
+    imageUrl: 'https://images.unsplash.com/photo-1470004914212-05527e49370b?auto=format&fit=crop&w=900&q=85',
+    gradient: 'from-[#1C2D42] via-[#355A7A] to-[#98AFC7]',
+  },
+  {
+    id: 'sri-lanka',
+    isoCode: 'LK',
+    airportCode: 'CMB',
+    name: { ar: 'سيرلانكا', en: 'Sri Lanka' },
+    subtitle: { ar: 'كولومبو · كاندي · مزارع الشاي', en: 'Colombo · Kandy · Tea Highlands' },
+    category: 'asia',
+    services: [
+      { ar: 'تأشيرات ETA', en: 'ETA Approvals' },
+      { ar: 'برامج عائلية', en: 'Family Itineraries' },
+      { ar: 'طيران وفنادق', en: 'Flights & Hotels' },
+    ],
+    flightHint: { ar: 'طبيعة ساحرة وتكلفة مريحة', en: 'Scenic Value Getaways' },
+    imageUrl: 'https://images.unsplash.com/photo-1612862862126-865765df2ded?auto=format&fit=crop&w=900&q=85',
+    gradient: 'from-[#1A3C2F] via-[#3D6E52] to-[#7DA67E]',
+  },
+  {
+    id: 'kazakhstan',
+    isoCode: 'KZ',
+    airportCode: 'ALA',
+    name: { ar: 'كازاخستان', en: 'Kazakhstan' },
+    subtitle: { ar: 'ألماتي · أستانا · جبال تيان شان', en: 'Almaty · Astana · Alpine Lakes' },
+    category: 'asia',
+    services: [
+      { ar: 'تأشيرات ودعوات', en: 'Visas & Invitations' },
+      { ar: 'برامج شتوية وصيفية', en: 'Alpine Tours' },
+      { ar: 'طيران وفنادق', en: 'Flights & Hotels' },
+    ],
+    flightHint: { ar: 'وجهة آسيا الوسطى الصاعدة', en: 'Rising Central Asia Gem' },
+    imageUrl: 'https://images.unsplash.com/photo-1596005554384-d293674c91d7?auto=format&fit=crop&w=900&q=85',
+    gradient: 'from-[#1D3557] via-[#457B9D] to-[#A8DADC]',
+  },
+  {
+    id: 'madagascar',
+    isoCode: 'MG',
+    airportCode: 'TNR',
+    name: { ar: 'مدغشقر', en: 'Madagascar' },
+    subtitle: { ar: 'مغامرات طبيعية نادرة · جزر هادئة', en: 'Rare Wildlife · Island Serenity' },
+    category: 'asia',
+    services: [
+      { ar: 'تأشيرات سفر', en: 'Travel Visas' },
+      { ar: 'تذاكر طيران', en: 'Flights' },
+      { ar: 'ترتيب برامج', en: 'Custom Plans' },
+    ],
+    flightHint: { ar: 'تنظيم خاص للرحلات البعيدة', en: 'Tailored Long-Haul Plans' },
+    imageUrl: 'https://images.unsplash.com/photo-1580060839134-75a5edca2e99?auto=format&fit=crop&w=900&q=85',
+    gradient: 'from-[#3A2D28] via-[#7A5138] to-[#C88E5B]',
+  },
+
+  // === ARAB & GLOBAL (7) ===
+  {
+    id: 'jordan',
+    isoCode: 'JO',
+    airportCode: 'AMM',
+    name: { ar: 'الأردن', en: 'Jordan' },
+    subtitle: { ar: 'عمّان · البتراء · علاج وسياحة', en: 'Amman · Petra · Medical & Leisure' },
+    category: 'global',
+    services: [
+      { ar: 'تأشيرات وموافقات', en: 'Visas & Approvals' },
+      { ar: 'رحلات علاجية', en: 'Medical Travel' },
+      { ar: 'طيران وفنادق', en: 'Flights & Hotels' },
+    ],
+    flightHint: { ar: 'وجهة طبية وتعليمية مرموقة', en: 'Premier Medical Hub' },
+    imageUrl: 'https://images.unsplash.com/photo-1579606032821-4e6161c81bd3?auto=format&fit=crop&w=900&q=85',
+    gradient: 'from-[#4E2F26] via-[#9C5C42] to-[#D49A74]',
+  },
+  {
+    id: 'iraq',
+    isoCode: 'IQ',
+    airportCode: 'BGW',
+    name: { ar: 'العراق', en: 'Iraq' },
+    subtitle: { ar: 'بغداد · أربيل · زيارة وأعمال', en: 'Baghdad · Erbil · Visit & Business' },
+    category: 'global',
+    services: [
+      { ar: 'تأشيرات وزيارات', en: 'Visas & Visits' },
+      { ar: 'حجوزات طيران', en: 'Flights' },
+      { ar: 'فنادق', en: 'Hotels' },
+    ],
+    flightHint: { ar: 'متابعة ملفات متكاملة', en: 'Full File Handling' },
+    imageUrl: 'https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?auto=format&fit=crop&w=900&q=85',
+    gradient: 'from-[#1F354D] via-[#3A6582] to-[#8FB2C9]',
+  },
+  {
+    id: 'morocco',
+    isoCode: 'MA',
+    airportCode: 'CMN',
+    name: { ar: 'المغرب', en: 'Morocco' },
+    subtitle: { ar: 'الدار البيضاء · مراكش · شفشاون', en: 'Casablanca · Marrakech · Chefchaouen' },
+    category: 'global',
+    services: [
+      { ar: 'تأشيرات المغرب', en: 'Morocco Visas' },
+      { ar: 'جولات ثقافية', en: 'Cultural Tours' },
+      { ar: 'طيران وفنادق', en: 'Flights & Hotels' },
+    ],
+    flightHint: { ar: 'تجربة عربية أندلسية فريدة', en: 'Timeless Heritage Routes' },
+    imageUrl: 'https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=900&q=85',
+    gradient: 'from-[#16365C] via-[#316E9E] to-[#C88462]',
+  },
+  {
+    id: 'mauritania',
+    isoCode: 'MR',
+    airportCode: 'NKC',
+    name: { ar: 'موريتانيا', en: 'Mauritania' },
+    subtitle: { ar: 'نواكشوط · معاملات وتنقلات', en: 'Nouakchott · Travel & Visas' },
+    category: 'global',
+    services: [
+      { ar: 'تأشيرات دخول', en: 'Entry Visas' },
+      { ar: 'تذاكر دولية', en: 'International Flights' },
+      { ar: 'حجز فنادق', en: 'Hotels' },
+    ],
+    flightHint: { ar: 'تنسيق كامل قبل المغادرة', en: 'Pre-Departure Coordination' },
+    imageUrl: 'https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=900&q=85',
+    gradient: 'from-[#45382A] via-[#8F704B] to-[#D4B07A]',
+  },
+  {
+    id: 'iran',
+    isoCode: 'IR',
+    airportCode: 'IKA',
+    name: { ar: 'إيران', en: 'Iran' },
+    subtitle: { ar: 'طهران · مشهد · شيراز · سياحة وعلاج', en: 'Tehran · Mashhad · Shiraz' },
+    category: 'global',
+    services: [
+      { ar: 'تأشيرات وزيارة', en: 'Visas & Visits' },
+      { ar: 'برامج علاجية', en: 'Medical Tours' },
+      { ar: 'طيران وفنادق', en: 'Flights & Hotels' },
+    ],
+    flightHint: { ar: 'تنسيق تأشيرة وإقامة', en: 'Visa & Stay Coordination' },
+    imageUrl: 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=900&q=85',
+    gradient: 'from-[#183B4A] via-[#2B6777] to-[#74A6B1]',
+  },
+  {
+    id: 'rwanda',
+    isoCode: 'RW',
+    airportCode: 'KGL',
+    name: { ar: 'رواندا', en: 'Rwanda' },
+    subtitle: { ar: 'كيغالي · أعمال · طبيعة خضراء', en: 'Kigali · Business · Green Hills' },
+    category: 'global',
+    services: [
+      { ar: 'تأشيرات رواندا', en: 'Rwanda Visas' },
+      { ar: 'طيران وفنادق', en: 'Flights & Hotels' },
+      { ar: 'برامج أعمال', en: 'Executive Travel' },
+    ],
+    flightHint: { ar: 'إجراءات سريعة ومباشرة', en: 'Smooth Entry Filing' },
+    imageUrl: 'https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=900&q=85',
+    gradient: 'from-[#1A3F32] via-[#2E7052] to-[#7AB08B]',
+  },
+  {
+    id: 'suriname',
+    isoCode: 'SR',
+    airportCode: 'PBM',
+    name: { ar: 'سورينام', en: 'Suriname' },
+    subtitle: { ar: 'باراماريبو · معاملات دولية خاصة', en: 'Paramaribo · Specialized Filing' },
+    category: 'global',
+    services: [
+      { ar: 'استخراج تأشيرات', en: 'Visa Filing' },
+      { ar: 'حجز مسارات دولية', en: 'Long-Haul Routing' },
+      { ar: 'استشارة سفر', en: 'Travel Advisory' },
+    ],
+    flightHint: { ar: 'نغطي حتى الوجهات النادرة', en: 'Even the Rarest Routes' },
+    imageUrl: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=85',
+    gradient: 'from-[#163628] via-[#2D6A4F] to-[#74C69D]',
+  },
+
+  // === DISCOVER YEMEN (2) ===
+  {
+    id: 'hawf-reserve',
+    isoCode: 'YE',
+    airportCode: 'LAND',
+    name: { ar: 'محمية حوف', en: 'Hawf Nature Reserve' },
+    subtitle: { ar: 'المهرة · ضباب أخضر وغابات موسمية نادرة', en: 'Al-Mahrah · Lush Misty Highlands' },
+    category: 'yemen',
+    services: [
+      { ar: 'رحلات برية جماعية', en: 'Guided Overland Trips' },
+      { ar: 'برامج عائلية', en: 'Family Escapes' },
+      { ar: 'تنسيق الإقامة', en: 'Local Stays' },
+    ],
+    flightHint: { ar: 'أيقونة السياحة الطبيعية باليمن', en: 'Yemen’s Emerald Sanctuary' },
+    imageUrl: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=85',
+    gradient: 'from-[#0E2F26] via-[#23634B] to-[#6BB08C]',
+    featured: true,
+  },
+  {
+    id: 'yemen-domestic',
+    isoCode: 'YE',
+    airportCode: 'SCT',
+    name: { ar: 'رحلات داخلية · اليمن', en: 'Domestic Yemen Trips' },
+    subtitle: { ar: 'المكلا · سقطرى · عدن · سيئون · صنعاء', en: 'Mukalla · Socotra · Aden · Seiyun' },
+    category: 'yemen',
+    services: [
+      { ar: 'طيران داخلي', en: 'Domestic Flights' },
+      { ar: 'برامج سقطرى وحضرموت', en: 'Socotra & Hadhramout' },
+      { ar: 'نقل بري مريح', en: 'Comfort Coaches' },
+    ],
+    flightHint: { ar: 'من قلب حضرموت لكل اليمن', en: 'From Hadhramout Across Yemen' },
+    imageUrl: 'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=900&q=85',
+    gradient: 'from-[#1B3A4B] via-[#3A6B7E] to-[#C99B6D]',
+  },
+];
