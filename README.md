@@ -2,7 +2,8 @@
 
 موقع ثنائي اللغة (**عربي RTL / إنجليزي LTR**) لوكالة الصادق للسفريات والسياحة — المركز الرئيسي في **المكلا – فوه – المساكن، حضرموت، اليمن**.
 
-**المعاينة المباشرة (GitHub Pages):** https://shim396.github.io/alsadeq-travel/
+**الموقع المباشر (Cloudflare Edge — سريع):** https://alsadeq-travel.alsadeq-ye.workers.dev/  
+**نسخة GitHub Pages:** https://shim396.github.io/alsadeq-travel/
 
 ---
 
