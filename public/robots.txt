@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://alsadeq-travel.vercel.app/sitemap.xml

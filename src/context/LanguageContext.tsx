@@ -33,10 +33,6 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     const html = document.documentElement;
     html.lang = lang;
     html.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    document.title =
-      lang === 'ar'
-        ? 'وكالة الصادق للسفريات والسياحة | من المكلا إلى العالم'
-        : 'Al-Sadeq Travel & Tourism | From Mukalla to the World';
   }, [lang]);
 
   const t = (text: LocalizedText) => text[lang];

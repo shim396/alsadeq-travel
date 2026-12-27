@@ -4,6 +4,7 @@ import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
 import { LanguageProvider } from './context/LanguageContext';
 import { SplashScreen } from './components/SplashScreen';
 import { Header } from './components/Header';
+import { RouteSeo } from './components/RouteSeo';
 import { HomePage } from './pages/HomePage';
 
 // Route-level code-splitting for lightning-fast navigation on Yemen 3G/4G
@@ -79,6 +80,7 @@ export default function App() {
       <LanguageProvider>
         <BrowserRouter basename={routerBasename}>
           <RouteScrollManager />
+          <RouteSeo />
           <div className="min-h-screen bg-white text-ink pure-canvas">
             <SplashScreen />
             <Header />
