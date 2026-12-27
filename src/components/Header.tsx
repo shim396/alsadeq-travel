@@ -12,15 +12,8 @@ import { BrandGlobeMark } from './BrandMark';
 import { useLanguage } from '../context/LanguageContext';
 import { useMukallaTime } from '../hooks/useMukallaTime';
 import { SITE_CONFIG, buildWhatsAppLink } from '../data/siteConfig';
+import { NAV_ITEMS } from '../data/navigation';
 import { cn } from '../utils/cn';
-
-const NAV_ITEMS = [
-  { to: '/', end: true, label: { ar: 'الرئيسية', en: 'Home' }, hint: { ar: 'صالة الانطلاق والعروض', en: 'Welcome & highlights' } },
-  { to: '/services', end: false, label: { ar: 'الخدمات', en: 'Services' }, hint: { ar: 'تأشيرات · عمرة · طيران · دراسة', en: 'Visas · Umrah · Flights · Study' } },
-  { to: '/destinations', end: false, label: { ar: 'الوجهات', en: 'Destinations' }, hint: { ar: '+24 وجهة عالمية ومحلية', en: '24+ global & local routes' } },
-  { to: '/visas', end: false, label: { ar: 'التأشيرات', en: 'Visas' }, hint: { ar: 'أداة فحص جاهزية أوراقك', en: 'Document readiness tool' } },
-  { to: '/contact', end: false, label: { ar: 'تواصل معنا', en: 'Contact' }, hint: { ar: 'الموقع والخريطة وآراء المسافرين', en: 'Location, map & reviews' } },
-];
 
 export function Header() {
   const { lang, setLang, t } = useLanguage();

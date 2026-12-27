@@ -196,6 +196,8 @@ export function VisaChecker({ hideHeader = false }: { hideHeader?: boolean }) {
                     <li key={item.id}>
                       <button
                         type="button"
+                        role="checkbox"
+                        aria-checked={checked}
                         onClick={() => toggleItem(item.id)}
                         className={cn(
                           'flex w-full cursor-pointer items-center gap-3.5 rounded-2xl p-3.5 text-start transition-all ring-1',
@@ -205,6 +207,7 @@ export function VisaChecker({ hideHeader = false }: { hideHeader?: boolean }) {
                         )}
                       >
                         <span
+                          aria-hidden="true"
                           className={cn(
                             'flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors',
                             checked

@@ -131,6 +131,19 @@ export function ConciergeBar({
   const [fromEdited, setFromEdited] = useState(false);
   const [destination, setDestination] = useState('');
   const [date, setDate] = useState('');
+  const todayIso = useMemo(() => {
+    try {
+      return new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Aden',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+      }).format(new Date());
+    } catch {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
+  }, []);
   const [travelers, setTravelers] = useState('1');
   const [subType, setSubType] = useState('');
   const [sentPulse, setSentPulse] = useState(false);
@@ -318,8 +331,14 @@ export function ConciergeBar({
                   type="date"
                   lang="en-GB"
                   dir="ltr"
+                  min={todayIso}
                   value={date}
-                  onChange={(e) => setDate(e.target.value)}
+                  onChange={(e) => {
+                    const next = e.target.value;
+                    if (!next || next >= todayIso) {
+                      setDate(next);
+                    }
+                  }}
                   aria-label={lang === 'ar' ? 'التاريخ المقترح' : 'Preferred Date'}
                   className="pointer-events-none absolute inset-0 h-full w-full opacity-0"
                 />

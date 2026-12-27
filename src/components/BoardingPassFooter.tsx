@@ -5,6 +5,7 @@ import { Instagram, MessageCircle, ArrowUp } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useMukallaTime } from '../hooks/useMukallaTime';
 import { SITE_CONFIG } from '../data/siteConfig';
+import { NAV_ITEMS } from '../data/navigation';
 import { BrandGlobeMark } from './BrandMark';
 import { cn } from '../utils/cn';
 
@@ -161,22 +162,15 @@ export function BoardingPassFooter() {
 
             {/* Clean Two-Row Footer Links */}
             <div className="mt-7 flex flex-wrap items-center justify-between gap-4 text-[12.5px]">
-              <nav className="flex flex-wrap items-center gap-x-5 gap-y-2 text-ink-muted">
-                <Link to="/" className="hover:text-ink transition">
-                  {lang === 'ar' ? 'الرئيسية' : 'Home'}
-                </Link>
-                <Link to="/services" className="hover:text-ink transition">
-                  {lang === 'ar' ? 'الخدمات' : 'Services'}
-                </Link>
-                <Link to="/destinations" className="hover:text-ink transition">
-                  {lang === 'ar' ? 'الوجهات' : 'Destinations'}
-                </Link>
-                <Link to="/visas" className="hover:text-ink transition">
-                  {lang === 'ar' ? 'التأشيرات' : 'Visas'}
-                </Link>
-                <Link to="/contact" className="hover:text-ink transition">
-                  {lang === 'ar' ? 'تواصل معنا' : 'Contact'}
-                </Link>
+              <nav
+                aria-label={lang === 'ar' ? 'روابط الموقع' : 'Footer navigation'}
+                className="flex flex-wrap items-center gap-x-5 gap-y-2 text-ink-muted"
+              >
+                {NAV_ITEMS.map((item) => (
+                  <Link key={item.to} to={item.to} className="hover:text-ink transition">
+                    {t(item.label)}
+                  </Link>
+                ))}
               </nav>
 
               <div className="flex items-center gap-2">
