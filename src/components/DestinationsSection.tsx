@@ -1,7 +1,8 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpLeft, ArrowUpRight, CheckCircle2, MessageCircle, Plane, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { DataEmptyState } from './DataState';
 import {
   DESTINATIONS,
   DESTINATION_TABS,
@@ -39,6 +40,7 @@ function DestinationCard({
             src={dest.imageUrl}
             alt={t(dest.name)}
             loading="lazy"
+            decoding="async"
             onError={() => setImgFailed(true)}
             className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
           />
@@ -117,6 +119,20 @@ export function DestinationsSection({
   const sliderRef = useRef<HTMLDivElement>(null);
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
+
+  useEffect(() => {
+    if (!selected) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSelected(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [selected]);
 
   const visibleDestinations = useMemo(() => {
     if (normalizedQuery) {
@@ -222,12 +238,14 @@ export function DestinationsSection({
               />
             ))}
             {visibleDestinations.length === 0 && (
-              <div className="col-span-full rounded-[24px] bg-surface-soft px-6 py-12 text-center ring-1 ring-line">
-                <p className="text-[15px] font-semibold text-ink">
-                  {lang === 'ar'
-                    ? 'لم نعثر على وجهة مطابقة لبحثك — جرّب كلمة أخرى.'
-                    : 'No destinations matched your search — try another term.'}
-                </p>
+              <div className="col-span-full">
+                <DataEmptyState
+                  title={
+                    lang === 'ar'
+                      ? 'لم نعثر على وجهة مطابقة لبحثك — جرّب كلمة أخرى.'
+                      : 'No destinations matched your search — try another term.'
+                  }
+                />
               </div>
             )}
           </motion.div>
@@ -288,6 +306,9 @@ export function DestinationsSection({
             className="fixed inset-0 z-[80] bg-ink/35 backdrop-blur-sm"
           >
             <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label={t(selected.name)}
               initial={{ x: isRtl ? '-100%' : '100%' }}
               animate={{ x: 0 }}
               exit={{ x: isRtl ? '-100%' : '100%' }}
@@ -301,6 +322,7 @@ export function DestinationsSection({
                   <img
                     src={selected.imageUrl}
                     alt={t(selected.name)}
+                    decoding="async"
                     className="h-full w-full object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/20 to-transparent" />
@@ -308,7 +330,7 @@ export function DestinationsSection({
                     type="button"
                     onClick={() => setSelected(null)}
                     className="absolute top-4 end-4 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/88 text-ink shadow-md backdrop-blur-md transition hover:bg-white"
-                    aria-label="Close"
+                    aria-label={lang === 'ar' ? 'إغلاق التفاصيل' : 'Close details'}
                   >
                     <X className="h-4 w-4" />
                   </button>

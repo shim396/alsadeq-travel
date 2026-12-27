@@ -40,7 +40,7 @@ export function DestinationsPage() {
             <button
               type="button"
               onClick={() => setQuery('')}
-              aria-label="Clear search"
+              aria-label={lang === 'ar' ? 'مسح البحث' : 'Clear search'}
               className="absolute top-1/2 end-3 flex h-6 w-6 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-line text-ink-muted hover:text-ink"
             >
               <X className="h-3.5 w-3.5" />

@@ -28,7 +28,7 @@ export function PageIntro({
       <div className="mx-auto max-w-7xl px-4 min-[380px]:px-5 sm:px-8">
         {/* Quiet Breadcrumb */}
         <nav
-          aria-label="Breadcrumb"
+          aria-label={lang === 'ar' ? 'مسار التنقل' : 'Breadcrumb'}
           className="mb-5 inline-flex items-center gap-1.5 text-[12px] text-ink-subtle"
         >
           <Link to="/" className="transition hover:text-ink">

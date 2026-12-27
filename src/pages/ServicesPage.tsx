@@ -6,25 +6,8 @@ import { ServicesSection } from '../components/ServicesSection';
 import { ConciergeBar, type ConciergeTabId } from '../components/ConciergeBar';
 import { useLanguage } from '../context/LanguageContext';
 import { buildWhatsAppLink } from '../data/siteConfig';
+import { SERVICE_STEPS } from '../data/services';
 import { cn } from '../utils/cn';
-
-const STEPS = [
-  {
-    num: '01',
-    title: { ar: 'اختر خدمتك وأرسل تفاصيلك', en: 'Share your travel details' },
-    desc: { ar: 'عبر شريط التخطيط الذكي أو واتساب مباشرةً خلال أقل من دقيقة.', en: 'Send a pre-formatted WhatsApp inquiry in under a minute.' },
-  },
-  {
-    num: '02',
-    title: { ar: 'نراجع الأوراق ونجهّز الخيارات', en: 'We verify & curate options' },
-    desc: { ar: 'نتأكد من مطابقة المستندات ونقارن لك أفضل مسارات الطيران والإقامة.', en: 'We check documents and present the clearest fare & stay options.' },
-  },
-  {
-    num: '03',
-    title: { ar: 'استلم تذكرتك أو تأشيرتك', en: 'Receive your ticket or visa' },
-    desc: { ar: 'متابعة مستمرة حتى استلام الجواز أو التأشيرة ومغادرتك بالسلامة.', en: 'Continuous updates right up to passport collection and departure.' },
-  },
-];
 
 export function ServicesPage() {
   const { lang, t } = useLanguage();
@@ -68,7 +51,7 @@ export function ServicesPage() {
         </div>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-          {STEPS.map((step, i) => (
+          {SERVICE_STEPS.map((step, i) => (
             <motion.div
               key={step.num}
               initial={{ opacity: 0, y: 12 }}

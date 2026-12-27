@@ -11,117 +11,17 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import type { ConciergeTabId } from './ConciergeBar';
-import type { LocalizedText } from '../data/siteConfig';
+import { SERVICES } from '../data/services';
 import { cn } from '../utils/cn';
 
-interface ServiceItem {
-  id: ConciergeTabId;
-  code: string;
-  title: LocalizedText;
-  desc: LocalizedText;
-  tags: LocalizedText[];
-  icon: typeof Plane;
-  featured?: boolean;
-  accentBg: string;
-}
-
-const SERVICES: ServiceItem[] = [
-  {
-    id: 'visa',
-    code: '01',
-    featured: true,
-    icon: FileCheck2,
-    title: {
-      ar: 'معاملات السفارة السعودية وجميع أنواع التأشيرات',
-      en: 'Saudi Embassy Transactions & Global Visas',
-    },
-    desc: {
-      ar: 'الركيزة الأولى لثقة عملائنا — نراجع أوراقك بدقة وننجز تأشيرات الزيارة، السياحة، العلاج، والعمل لأكثر من 22 دولة بمتابعة يومية شفافة.',
-      en: 'Our flagship specialty — accurate document review and daily follow-up for Saudi embassy transactions, tourist, medical, visit, and business visas across 22+ countries.',
-    },
-    tags: [
-      { ar: 'السفارة السعودية', en: 'Saudi Embassy' },
-      { ar: 'تأشيرات إلكترونية', en: 'e-Visas' },
-      { ar: 'مراجعة قبل التقديم', en: 'Pre-Check' },
-    ],
-    accentBg: 'bg-white',
-  },
-  {
-    id: 'umrah',
-    code: '02',
-    icon: Landmark,
-    title: {
-      ar: 'برامج العمرة والحج والزيارة',
-      en: 'Hajj, Umrah & Visit Programs',
-    },
-    desc: {
-      ar: 'رحلات روحانية مرتّبة تشمل التأشيرة، الإقامة القريبة من الحرم، والنقل المريح للأفراد والعائلات.',
-      en: 'Serene, thoughtfully arranged itineraries covering visas, close-proximity hotels, and smooth transport.',
-    },
-    tags: [{ ar: 'اقتصادي & VIP', en: 'Economy & VIP' }],
-    accentBg: 'bg-white',
-  },
-  {
-    id: 'flight',
-    code: '03',
-    icon: Plane,
-    title: {
-      ar: 'حجوزات الطيران الدولية والداخلية',
-      en: 'Global & Domestic Flights',
-    },
-    desc: {
-      ar: 'مقارنة المسارات الأفضل ومرونة التعديل والحجز الفوري على أبرز الخطوط الإقليمية والعالمية.',
-      en: 'Smart routing comparisons, flexible changes, and fast issuance across regional and global airlines.',
-    },
-    tags: [{ ar: 'إصدار فوري', en: 'Instant Issue' }],
-    accentBg: 'bg-white',
-  },
-  {
-    id: 'hotel',
-    code: '04',
-    icon: Building2,
-    title: {
-      ar: 'الفنادق والبرامج السياحية',
-      en: 'Hotels & Travel Packages',
-    },
-    desc: {
-      ar: 'حجوزات منتجعات وفنادق مختارة بعناية لشهر العسل، العائلات، ورحلات الأعمال في آسيا والخليج.',
-      en: 'Hand-picked resorts and city hotels for honeymoons, family holidays, and executive trips.',
-    },
-    tags: [{ ar: 'برامج مخصصة', en: 'Tailor-Made' }],
-    accentBg: 'bg-white',
-  },
-  {
-    id: 'study',
-    code: '05',
-    icon: GraduationCap,
-    title: {
-      ar: 'الدراسة بالخارج',
-      en: 'Study Abroad Pathways',
-    },
-    desc: {
-      ar: 'تأشيرة الطالب، تنسيق السفر، وخيارات الوجهات التعليمية المميزة مثل ماليزيا، سنغافورة، ومصر.',
-      en: 'Student visa guidance, flight scheduling, and arrival prep for Malaysia, Singapore, Egypt, and more.',
-    },
-    tags: [{ ar: 'إرشاد طلابي', en: 'Student Support' }],
-    accentBg: 'bg-white',
-  },
-  {
-    id: 'land',
-    code: '06',
-    icon: Bus,
-    title: {
-      ar: 'النقل البري الدولي والرحلات الداخلية',
-      en: 'Land Transport & Yemen Trips',
-    },
-    desc: {
-      ar: 'رحلات برية مريحة بين اليمن والخليج، بالإضافة إلى برامجنا الطبيعية المميزة لمحمية حوف وسقطرى.',
-      en: 'Comfortable overland routes linking Yemen and the Gulf, plus scenic domestic trips to Hawf & Socotra.',
-    },
-    tags: [{ ar: 'حوف · صلالة · الرياض', en: 'Hawf · Salalah · Riyadh' }],
-    accentBg: 'bg-white',
-  },
-];
+const SERVICE_ICONS: Record<ConciergeTabId, typeof Plane> = {
+  visa: FileCheck2,
+  umrah: Landmark,
+  flight: Plane,
+  hotel: Building2,
+  study: GraduationCap,
+  land: Bus,
+};
 
 export function ServicesSection({
   onSelectService,
@@ -169,7 +69,7 @@ export function ServicesSection({
       {/* Pure Editorial Bento Grid */}
       <div className="grid grid-cols-1 gap-3.5 sm:gap-4 md:grid-cols-2 lg:grid-cols-3">
         {SERVICES.map((service, idx) => {
-          const Icon = service.icon;
+          const Icon = SERVICE_ICONS[service.id];
           return (
             <motion.button
               key={service.id}
@@ -186,7 +86,7 @@ export function ServicesSection({
               transition={{ duration: 0.4, delay: idx * 0.045, ease: [0.22, 1, 0.36, 1] }}
               className={cn(
                 'group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-[24px] sm:rounded-[28px] p-5 sm:p-7 text-start ring-1 ring-line transition-all duration-300 hover:-translate-y-1 hover:ring-brand-blue/40 hover:shadow-[0_22px_48px_-28px_rgba(20,24,31,0.16)]',
-                service.accentBg,
+                'bg-white',
                 service.featured && 'md:col-span-2 lg:col-span-2',
               )}
             >

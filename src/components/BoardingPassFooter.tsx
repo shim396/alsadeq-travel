@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { QRCodeSVG } from 'qrcode.react';
 import { Instagram, MessageCircle, ArrowUp } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { useMukallaTime } from '../hooks/useMukallaTime';
 import { SITE_CONFIG } from '../data/siteConfig';
 import { BrandGlobeMark } from './BrandMark';
 import { cn } from '../utils/cn';
@@ -19,8 +19,7 @@ import { cn } from '../utils/cn';
  */
 export function BoardingPassFooter() {
   const { lang, isRtl, t } = useLanguage();
-  const [mukallaTime, setMukallaTime] = useState('--:--:--');
-  const [todayCode, setTodayCode] = useState('27DEC26');
+  const { time: mukallaTime, todayCode } = useMukallaTime({ includeSeconds: true });
 
   // Interactive stamp tilt
   const mouseX = useMotionValue(0);
@@ -33,43 +32,6 @@ export function BoardingPassFooter() {
     stiffness: 180,
     damping: 20,
   });
-
-  useEffect(() => {
-    const updateClock = () => {
-      try {
-        const now = new Date();
-        const timeStr = new Intl.DateTimeFormat('en-GB', {
-          timeZone: 'Asia/Aden',
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit',
-          hour12: false,
-        }).format(now);
-        setMukallaTime(timeStr);
-
-        const dateParts = new Intl.DateTimeFormat('en-GB', {
-          timeZone: 'Asia/Aden',
-          day: '2-digit',
-          month: 'short',
-          year: '2-digit',
-        })
-          .formatToParts(now)
-          .reduce<Record<string, string>>((acc, p) => {
-            acc[p.type] = p.value;
-            return acc;
-          }, {});
-        setTodayCode(
-          `${dateParts.day ?? '27'}${(dateParts.month ?? 'DEC').toUpperCase()}${dateParts.year ?? '26'}`,
-        );
-      } catch {
-        setMukallaTime('UTC+3');
-      }
-    };
-
-    updateClock();
-    const timer = window.setInterval(updateClock, 1000);
-    return () => window.clearInterval(timer);
-  }, []);
 
   const handleStubMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -223,7 +185,7 @@ export function BoardingPassFooter() {
                   target="_blank"
                   rel="noreferrer"
                   className="flex h-8 w-8 items-center justify-center rounded-full bg-porcelain text-ink ring-1 ring-line transition hover:bg-brand-amber hover:text-white hover:ring-brand-amber"
-                  aria-label="WhatsApp"
+                  aria-label={lang === 'ar' ? 'واتساب وكالة الصادق' : 'WhatsApp'}
                 >
                   <MessageCircle className="h-3.5 w-3.5" />
                 </a>
@@ -232,7 +194,7 @@ export function BoardingPassFooter() {
                   target="_blank"
                   rel="noreferrer"
                   className="flex h-8 w-8 items-center justify-center rounded-full bg-porcelain text-ink ring-1 ring-line transition hover:bg-brand-blue hover:text-white hover:ring-brand-blue"
-                  aria-label="Instagram"
+                  aria-label={lang === 'ar' ? 'إنستغرام وكالة الصادق' : 'Instagram'}
                 >
                   <Instagram className="h-3.5 w-3.5" />
                 </a>

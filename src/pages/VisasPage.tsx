@@ -4,51 +4,8 @@ import { ChevronDown, ShieldCheck } from 'lucide-react';
 import { PageIntro } from '../components/PageIntro';
 import { VisaChecker } from '../components/VisaChecker';
 import { useLanguage } from '../context/LanguageContext';
-import type { LocalizedText } from '../data/siteConfig';
+import { VISA_FAQS } from '../data/faqs';
 import { cn } from '../utils/cn';
-
-const FAQS: { q: LocalizedText; a: LocalizedText }[] = [
-  {
-    q: {
-      ar: 'هل يمكنني التأكد من المتطلبات قبل تسليم الجواز؟',
-      en: 'Can I confirm requirements before submitting my passport?',
-    },
-    a: {
-      ar: 'نعم بالتأكيد. استخدم أداة الجاهزية أعلاه وحدّد الأوراق المتوفرة لديك، ثم أرسلها لنا عبر واتساب ليؤكد فريقنا القائمة النهائية قبل أي خطوة.',
-      en: 'Yes. Use the readiness tool above, tick what you have, and send it via WhatsApp so our specialists confirm the exact list first.',
-    },
-  },
-  {
-    q: {
-      ar: 'ما أنواع معاملات السفارة السعودية التي تتابعونها؟',
-      en: 'Which Saudi embassy transactions do you handle?',
-    },
-    a: {
-      ar: 'نتابع معاملات الزيارة العائلية والتجارية، التأشيرات الصادرة، التصديقات والفحص الطبي عند الحاجة، بالإضافة إلى برامج العمرة وحجوزات الطيران والنقل البري.',
-      en: 'We handle family & business visit filings, issued visa processing, attestations/medical checks when required, plus Umrah, flights, and overland travel.',
-    },
-  },
-  {
-    q: {
-      ar: 'هل رسوم التأشيرة مضمونة أو مستردة في حال الرفض؟',
-      en: 'Are embassy visa fees refundable in case of rejection?',
-    },
-    a: {
-      ar: 'تخضع الرسوم والقرارات لأنظمة السفارات والجهات المختصة بكل دولة. لذلك نراجع ملفك بدقة مسبقة لرفع نسبة القبول ونوضّح لك كل الشروط بشفافية قبل الدفع.',
-      en: 'Embassy decisions and official fees are governed by each country’s authorities. We pre-review every file carefully and explain all terms transparently before payment.',
-    },
-  },
-  {
-    q: {
-      ar: 'كم تستغرق معاملة التأشيرة عادةً؟',
-      en: 'How long does visa processing usually take?',
-    },
-    a: {
-      ar: 'تختلف حسب الوجهة ونوع التأشيرة والموسم (من 2–5 أيام لبعض التأشيرات السريعة مثل الإمارات، إلى 5–14 يوماً لبعض الدول الأخرى). نعطيك مدة تقديرية دقيقة لحظة استلام ملفك.',
-      en: 'It varies by country, category, and season (from 2–5 days for express visas like UAE, up to 5–14 days for others). We provide a tailored estimate on review.',
-    },
-  },
-];
 
 export function VisasPage() {
   const { lang, t } = useLanguage();
@@ -90,12 +47,13 @@ export function VisasPage() {
         </h2>
 
         <div className="divide-y divide-line overflow-hidden rounded-[26px] bg-white ring-1 ring-line">
-          {FAQS.map((item, idx) => {
+          {VISA_FAQS.map((item, idx) => {
             const open = openIdx === idx;
             return (
               <div key={idx}>
                 <button
                   type="button"
+                  aria-expanded={open}
                   onClick={() => setOpenIdx(open ? null : idx)}
                   className="flex w-full cursor-pointer items-center justify-between gap-4 p-5 sm:p-6 text-start transition hover:bg-surface-soft"
                 >

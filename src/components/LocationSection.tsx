@@ -7,18 +7,30 @@ import { cn } from '../utils/cn';
 
 export function LocationSection() {
   const { lang, t } = useLanguage();
-  const [copied, setCopied] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'error'>('idle');
 
   const handleCopyCoords = async () => {
+    const coordsText = `${SITE_CONFIG.contact.coordinates.lat.toFixed(6)}, ${SITE_CONFIG.contact.coordinates.lng.toFixed(6)}`;
     try {
-      await navigator.clipboard.writeText(
-        `${SITE_CONFIG.contact.coordinates.lat.toFixed(6)}, ${SITE_CONFIG.contact.coordinates.lng.toFixed(6)}`,
-      );
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2200);
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(coordsText);
+      } else {
+        const temp = document.createElement('textarea');
+        temp.value = coordsText;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(temp);
+        if (!ok) throw new Error('Copy command failed');
+      }
+      setCopyStatus('copied');
     } catch {
-      // Clipboard fallback not critical
+      setCopyStatus('error');
     }
+    window.setTimeout(() => setCopyStatus('idle'), 2400);
   };
 
   return (
@@ -102,17 +114,22 @@ export function LocationSection() {
               <button
                 type="button"
                 onClick={handleCopyCoords}
+                aria-live="polite"
                 className="inline-flex cursor-pointer items-center gap-1.5 text-[11.5px] font-semibold text-brand-blue hover:text-brand-blue-deep"
               >
-                {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                {copyStatus === 'copied' ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                 <span>
-                  {copied
+                  {copyStatus === 'copied'
                     ? lang === 'ar'
                       ? 'تم النسخ'
                       : 'Copied'
-                    : lang === 'ar'
-                      ? 'نسخ الإحداثيات'
-                      : 'Copy GPS'}
+                    : copyStatus === 'error'
+                      ? lang === 'ar'
+                        ? 'تعذّر النسخ'
+                        : 'Copy failed'
+                      : lang === 'ar'
+                        ? 'نسخ الإحداثيات'
+                        : 'Copy GPS'}
                 </span>
               </button>
             </div>
@@ -132,7 +149,7 @@ export function LocationSection() {
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-porcelain px-4 py-3 text-[12.5px] font-semibold text-ink ring-1 ring-line transition hover:ring-brand-blue/45"
-                aria-label="Instagram"
+                aria-label={lang === 'ar' ? 'إنستغرام وكالة الصادق' : 'Instagram'}
               >
                 <Instagram className="h-4 w-4 text-brand-amber" />
               </a>

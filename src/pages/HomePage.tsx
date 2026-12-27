@@ -13,51 +13,19 @@ import { HeroReveal } from '../components/HeroReveal';
 import { ConciergeBar, type ConciergeTabId } from '../components/ConciergeBar';
 import { TrustStrip } from '../components/TrustStrip';
 import { DESTINATIONS } from '../data/destinations';
+import { FEATURED_SERVICES } from '../data/services';
 import { GOOGLE_REVIEWS_META } from '../data/reviews';
 import { useLanguage } from '../context/LanguageContext';
 import { cn } from '../utils/cn';
 
-const FEATURED_SERVICES = [
-  {
-    id: 'visa',
-    icon: FileCheck2,
-    title: {
-      ar: 'السفارة السعودية والتأشيرات',
-      en: 'Saudi Embassy & Global Visas',
-    },
-    desc: {
-      ar: 'مراجعة دقيقة للملفات وإنجاز تأشيرات الزيارة، السياحة، العلاج، والعمل بمتابعة يومية.',
-      en: 'Accurate document checks and daily follow-up across embassy, tourist, medical, and work visas.',
-    },
-    link: '/visas',
-  },
-  {
-    id: 'umrah',
-    icon: Landmark,
-    title: {
-      ar: 'برامج العمرة والحج والزيارة',
-      en: 'Hajj, Umrah & Visit Programs',
-    },
-    desc: {
-      ar: 'رحلات روحانية مرتّبة تشمل التأشيرة، الإقامة القريبة من الحرم، والنقل المريح.',
-      en: 'Serene itineraries covering visas, close-proximity hotels, and smooth transport.',
-    },
-    link: '/services',
-  },
-  {
-    id: 'flight',
-    icon: Plane,
-    title: {
-      ar: 'حجوزات الطيران والفنادق',
-      en: 'Flights & Luxury Stays',
-    },
-    desc: {
-      ar: 'أفضل المسارات الدولية والداخلية على أبرز شركات الطيران مع خيارات إقامة مختارة.',
-      en: 'Best air routes across leading carriers paired with hand-picked city and resort stays.',
-    },
-    link: '/services',
-  },
-];
+const HOME_SERVICE_ICONS: Record<ConciergeTabId, typeof Plane> = {
+  visa: FileCheck2,
+  umrah: Landmark,
+  flight: Plane,
+  hotel: Plane,
+  study: Plane,
+  land: Plane,
+};
 
 /**
  * Ultra-pure, breathing Homepage (/).
@@ -112,7 +80,7 @@ export function HomePage() {
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {FEATURED_SERVICES.map((item, idx) => {
-            const Icon = item.icon;
+            const Icon = HOME_SERVICE_ICONS[item.id];
             return (
               <motion.div
                 key={item.id}
@@ -122,7 +90,7 @@ export function HomePage() {
                 transition={{ duration: 0.36, delay: idx * 0.05 }}
               >
                 <Link
-                  to={item.link}
+                  to={item.homeLink}
                   className="group flex h-full flex-col justify-between rounded-[26px] bg-white p-6 sm:p-7 ring-1 ring-line transition-all duration-300 hover:-translate-y-1 hover:ring-brand-blue/40 hover:shadow-[0_22px_48px_-28px_rgba(20,24,31,0.16)]"
                 >
                   <div>
@@ -135,10 +103,10 @@ export function HomePage() {
                         lang === 'ar' ? 'font-display-ar' : 'font-display-en',
                       )}
                     >
-                      {t(item.title)}
+                      {t(item.shortTitle)}
                     </h3>
                     <p className="mt-2.5 text-[13.5px] leading-[1.75] text-ink-muted">
-                      {t(item.desc)}
+                      {t(item.shortDesc)}
                     </p>
                   </div>
 

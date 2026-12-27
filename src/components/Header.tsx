@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { BrandGlobeMark } from './BrandMark';
 import { useLanguage } from '../context/LanguageContext';
+import { useMukallaTime } from '../hooks/useMukallaTime';
 import { SITE_CONFIG, buildWhatsAppLink } from '../data/siteConfig';
 import { cn } from '../utils/cn';
 
@@ -25,7 +26,7 @@ export function Header() {
   const { lang, setLang, t } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [mukallaTime, setMukallaTime] = useState('--:--');
+  const { time: mukallaTime } = useMukallaTime({ enabled: menuOpen });
   const { scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, {
     stiffness: 200,
@@ -45,25 +46,14 @@ export function Header() {
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
-    const updateClock = () => {
-      try {
-        setMukallaTime(
-          new Intl.DateTimeFormat('en-GB', {
-            timeZone: 'Asia/Aden',
-            hour: '2-digit',
-            minute: '2-digit',
-            hour12: false,
-          }).format(new Date()),
-        );
-      } catch {
-        setMukallaTime('UTC+3');
-      }
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
     };
-    updateClock();
-    const timer = window.setInterval(updateClock, 30000);
+    window.addEventListener('keydown', onKeyDown);
+
     return () => {
       document.body.style.overflow = prev;
-      window.clearInterval(timer);
+      window.removeEventListener('keydown', onKeyDown);
     };
   }, [menuOpen]);
 
@@ -146,7 +136,7 @@ export function Header() {
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <div
               role="group"
-              aria-label="Language switch"
+              aria-label={lang === 'ar' ? 'تبديل اللغة' : 'Language switch'}
               className="relative inline-flex items-center rounded-full bg-white p-0.5 sm:p-1 ring-1 ring-line"
             >
               <Globe2 className="hidden sm:block mx-1.5 h-3.5 w-3.5 text-brand-blue" />

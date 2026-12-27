@@ -45,14 +45,22 @@ function MinimalSelect({
   const boxRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (!open) return;
     const close = (e: MouseEvent) => {
       if (boxRef.current && !boxRef.current.contains(e.target as Node)) {
         setOpen(false);
       }
     };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
     document.addEventListener('mousedown', close);
-    return () => document.removeEventListener('mousedown', close);
-  }, []);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', close);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [open]);
 
   const current = options.find((o) => o.value === value) ?? options[0];
 
